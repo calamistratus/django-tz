@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    env_file:
+      - '.env'
+    container_name: ${PYTHON_CONTAINER_NAME}
+    ports:
+      - '${PYTHON_PORT_OUTER}:${PYTHON_PORT_INNER}'
+  redis:
+    image: redis:8.4
+    env_file:
+      - '.env'
+    container_name: ${REDIS_CONTAINER_NAME}
+    ports:
+      - '${REDIS_PORT_OUTER}:${REDIS_PORT_INNER}'
+    restart: always
+    command: ['redis-server', '--appendonly', 'no', '--requirepass', '${REDIS_PASSWORD}']
